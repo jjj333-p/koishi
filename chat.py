@@ -702,13 +702,11 @@ class KoishiRoom:
             raise RuntimeError("Matrix side not initialized")
 
         msg_from = msg.get('from', '')
-        if msg_from == '':
+        if msg_from == '' or msg_from != self.muc_jid:
             return
 
         if msg.get('to') != self.xmpp.boundjid.bare:
             return
-
-        # TODO check for server support and ignore if none
 
         retract = msg.get('retract', {})
 
