@@ -25,7 +25,9 @@ to a section of code will be above the code (in terms of like functions and what
 Licensed under AGPLv3
 
 ----
-## Configuration
+## Setup
+
+### Configuration
 
 Create a file login.json that looks like this. 
 ```json
@@ -53,9 +55,29 @@ Create a file login.json that looks like this.
     "postgresql_conn": "postgresql://koishi:[password]@localhost:[port]/koishi",
 }
 ```
+### Python virtual environment setup (recommended)
 
-----
-## Running with Docker (optional)
+#### Instalation
+1. Create a postgresql database following the schema at the top of [db.py](./db.py).
+2. create a remote component in your XMPP server and a standard Matrix account for use.
+3. Procure the codebase somehow.
+    - for the latest and freshest code, `git clone https://github.com/jjj333-p/koishi.git`
+    - for more stable code, get the latest codebase zip from [releases](https://github.com/jjj333-p/koishi/releases).
+4. Create `login.json` following the above configuration.
+5. Create a python virtual environment `python -m venv .venv`.
+6. Activate the python environment in your shell.
+    - Bash: `source /home/joseph/koishi/.venv/bin/activate`
+    - Fish: `source /home/joseph/koishi/.venv/bin/activate.fish`
+7. Install dependencies `pip install -r requirements.txt`
+
+#### Running the Bridge
+1. Activate the python environment in your shell
+    - Bash: `source /home/joseph/koishi/.venv/bin/activate`
+    - Fish: `source /home/joseph/koishi/.venv/bin/activate.fish`
+2. Run the bridge `python3 main.py`
+    - Since the bridge is in early development logs are quite spammy, but can contain important debug information, I recommend running it with `python3 main.py &> log.txt`
+
+### Running with Docker
 
 An alternative way to run this project without having to install python or all the dependencies is Docker.
  Install docker here: https://docs.docker.com/get-docker/
@@ -89,9 +111,6 @@ use the command
 docker run --rm -p 4567:4567 -v "$(pwd)/login.json:/app/login.json:ro" koishi 
 
 ```
-
-
-
 
 This will create a running container of the image you just created. 
 - the "4567:4567" is mapping the host's port 4567 to the container's port 4567.
